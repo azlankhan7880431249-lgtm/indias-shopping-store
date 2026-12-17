@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indias Shopping Store</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f6fa;
+    color: #222;
+}
+
+/* HEADER */
+header {
+    background: #101827;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: #ffad35;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.search {
+    display: flex;
+    flex: 1;
+    max-width: 500px;
+}
+
+.search input {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 7px 0 0 7px;
+}
+
+.search button {
+    background: #f5a623;
+    border: none;
+    padding: 12px 18px;
+    cursor: pointer;
+    border-radius: 0 7px 7px 0;
+}
+
+.header-buttons button {
+    background: transparent;
+    color: white;
+    border: none;
+    margin: 5px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+/* NAVIGATION */
+nav {
+    background: white;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+nav button {
+    border: none;
+    background: transparent;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* BANNER */
+.banner {
+    margin: 25px auto;
+    width: 92%;
+    padding: 65px 20px;
+    text-align: center;
+    color: white;
+    border-radius: 15px;
+    background: linear-gradient(120deg,#101827,#244c83,#d18a30);
+}
+
+.banner h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.banner p {
+    margin-bottom: 20px;
+}
+
+.banner button {
+    padding: 13px 25px;
+    background: #ffb52e;
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* SECTIONS */
+.section-title {
+    text-align: center;
+    margin: 35px 0 20px;
+    font-size: 27px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+    gap: 22px;
+    padding: 20px 5%;
+}
+
+.card {
+    background: white;
+    border-radius: 13px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 3px 15px #ddd;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 190px;
+    object-fit: contain;
+    border-radius: 9px;
+    background: #f8f8f8;
+}
+
+.card h3 {
+    margin: 13px 0;
+}
+
+.price {
+    color: #b13c27;
+    font-size: 21px;
+    font-weight: bold;
+    margin: 12px;
+}
+
+.btn {
+    background: #f5aa25;
+    border: none;
+    padding: 12px;
+    border-radius: 25px;
+    width: 100%;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.wishlist {
+    background: #fff0f0;
+    color: #d22;
+    border: none;
+    padding: 9px;
+    border-radius: 20px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+.card small {
+    color: #777;
+}
+
+/* COMMON PANELS */
+.panel {
+    background: white;
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px #ddd;
+}
+
+.panel input, .panel select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+}
+
+.panel h2 {
+    margin-bottom: 20px;
+    color: #172b50;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* CART */
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.cart-item button {
+    padding: 6px 10px;
+    cursor: pointer;
+}
+
+.total {
+    font-size: 23px;
+    font-weight: bold;
+    margin: 20px 0;
+    color: #b13c27;
+}
+
+/* PAYMENT */
+.paytm {
+    text-align: center;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+.paytm h2 {
+    color: #00a5e8;
+    font-size: 30px;
+}
+
+.qr {
+    width: 100%;
+    max-width: 280px;
+    display: block;
+    margin: 20px auto;
+    border: 5px solid #00a5e8;
+    border-radius: 12px;
+}
+
+.paytm-info {
+    background: #f2f6fc;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+.notice {
+    background: #fff4db;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+/* FOOTER */
+footer {
+    background: #101827;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    margin-top: 50px;
+}
+
+footer p {
+    margin: 10px;
+}
+
+footer a {
+    color: #ffb52e;
+}
+
+/* MOBILE */
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+    }
+
+    .search {
+        order: 3;
+        flex-basis: 100%;
+    }
+
+    .banner h1 {
+        font-size: 27px;
+    }
+
+    .products {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .card {
+        padding: 9px;
+    }
+
+    .card img {
+        height: 130px;
+    }
+
+    .card h3 {
+        font-size: 14px;
+    }
+
+    .price {
+        font-size: 17px;
+    }
+
+    .btn {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">Indias Shopping Store</div>
+
+    <div class="search">
+        <input type="text" id="searchInput"
+        placeholder="Search products, brands..."
+        oninput="renderProducts()">
+        <button onclick="renderProducts()">Search</button>
+    </div>
+
+    <div class="header-buttons">
+        <button onclick="showLogin()">Login</button>
+        <button onclick="showWishlist()">❤️ Wishlist</button>
+        <button onclick="showCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+    </div>
+</header>
+
+<!-- NAVIGATION -->
+<nav>
+    <button onclick="filterCategory('All')">All</button>
+    <button onclick="filterCategory('Electronics')">Electronics</button>
+    <button onclick="filterCategory('Fashion')">Fashion</button>
+    <button onclick="filterCategory('Accessories')">Accessories</button>
+    <button onclick="filterCategory('Beauty')">Beauty</button>
+    <button onclick="showTracking()">Track Order</button>
+    <button onclick="showAdmin()">Admin</button>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+
+    <section class="banner">
+        <h1>MEGA SHOPPING SALE</h1>
+        <p>Discover premium products at amazing prices.</p>
+        <button onclick="document.getElementById('shop').scrollIntoView()">
+            Shop Now
+        </button>
+    </section>
+
+    <h2 class="section-title" id="shop">Our Products</h2>
+
+    <main class="products" id="productList"></main>
+</section>
+
+<!-- CART -->
+<section id="cartSection" class="panel hidden">
+    <h2>🛒 Your Shopping Cart</h2>
+    <div id="cartItems"></div>
+    <div class="total" id="cartTotal">Total: ₹0</div>
+    <button class="btn" onclick="showCheckout()">Proceed to Checkout</button>
+    <button class="btn" onclick="goHome()">Continue Shopping</button>
+</section>
+
+<!-- WISHLIST -->
+<section id="wishlistSection" class="panel hidden">
+    <h2>❤️ My Wishlist</h2>
+    <div id="wishlistItems"></div>
+    <button class="btn" onclick="goHome()">Continue Shopping</button>
+</section>
+
+<!-- LOGIN -->
+<section id="loginSection" class="panel hidden">
+    <h2>Login / Create Account</h2>
+
+    <input type="text" id="userName" placeholder="Your Full Name">
+    <input type="email" id="userEmail" placeholder="Email Address">
+    <input type="password" id="userPassword" placeholder="Password">
+
+    <button class="btn" onclick="loginUser()">Login / Register</button>
+    <button class="btn" onclick="goHome()">Back to Store</button>
+
+    <p id="loginMessage"></p>
+</section>
+
+<!-- CHECKOUT -->
+<section id="checkoutSection" class="panel hidden">
+    <h2>Checkout</h2>
+
+    <input type="text" id="customerName" placeholder="Full Name">
+    <input type="tel" id="customerPhone" placeholder="Mobile Number">
+    <input type="text" id="customerAddress" placeholder="Full Delivery Address">
+    <input type="text" id="customerCity" placeholder="City">
+    <input type="text" id="customerPincode" placeholder="PIN Code">
+
+    <h3>Payment Method</h3>
+
+    <select id="paymentMethod" onchange="paymentOptions()">
+        <option value="QR">Paytm / UPI QR</option>
+        <option value="COD">Cash on Delivery</option>
+    </select>
+
+    <div id="qrPayment" class="paytm">
+        <h2>Paytm</h2>
+        <h3>Scan & Pay</h3>
+
+        <div class="paytm-info">
+            <h3>Azlan Khan</h3>
+            <p>UPI ID: 7880431249@ptaxis</p>
+        </div>
+
+        <p>Upload your Paytm QR image below:</p>
+
+        <input type="file" accept="image/*"
+        onchange="uploadQR(event)">
+
+        <img id="qrPreview" class="qr hidden"
+        alt="Paytm QR Code">
+
+        <p>Scan this QR using any UPI application.</p>
+
+        <a id="upiLink" href="#" target="_blank"
+        style="display:inline-block;margin:12px;color:#0879c9;">
+            Open UPI Payment App
+        </a>
+
+        <div class="notice">
+            Payment goes to Azlan Khan's personal UPI account.
+            Verify the payment in your Paytm account before placing the order.
+        </div>
+
+        <label style="display:block;margin-top:15px;">
+            <input type="checkbox" id="paymentDone"
+            style="width:auto;">
+            I have completed the payment.
+        </label>
+    </div>
+
+    <div class="total" id="checkoutTotal"></div>
+
+    <button class="btn" onclick="placeOrder()">
+        Place My Order
+    </button>
+
+    <button class="btn" onclick="showCart()">
+        Back to Cart
+    </button>
+</section>
+
+<!-- ORDER SUCCESS -->
+<section id="successSection" class="panel hidden">
+    <h2>🎉 Order Placed Successfully!</h2>
+    <p id="orderMessage"></p>
+    <button class="btn" onclick="showTracking()">Track My Order</button>
+    <button class="btn" onclick="goHome()">Continue Shopping</button>
+</section>
+
+<!-- TRACK ORDER -->
+<section id="trackingSection" class="panel hidden">
+    <h2>📦 Track Your Order</h2>
+    <input type="text" id="trackingId"
+    placeholder="Enter your Order ID">
+
+    <button class="btn" onclick="trackOrder()">Track Order</button>
+
+    <div id="trackingResult"></div>
+</section>
+
+<!-- ADMIN PANEL -->
+<section id="adminSection" class="panel hidden">
+    <h2>⚙️ Store Admin Panel</h2>
+
+    <p><b>Demo Admin Login</b></p>
+
+    <input type="password" id="adminPassword"
+    placeholder="Enter Admin Password">
+
+    <button class="btn" onclick="adminLogin()">Login as Admin</button>
+
+    <div id="adminControls" class="hidden">
+
+        <h3>Add New Product</h3>
+
+        <input type="text" id="newName"
+        placeholder="Product Name">
+
+        <input type="number" id="newPrice"
+        placeholder="Product Price">
+
+        <select id="newCategory">
+            <option>Electronics</option>
+            <option>Fashion</option>
+            <option>Accessories</option>
+            <option>Beauty</option>
+        </select>
+
+        <input type="text" id="newImage"
+        placeholder="Product Image URL">
+
+        <button class="btn" onclick="addProduct()">Add Product</button>
+
+        <h3 style="margin-top:25px;">Manage Products</h3>
+        <div id="adminProducts"></div>
+
+        <h3 style="margin-top:25px;">Customer Orders</h3>
+        <div id="adminOrders"></div>
+
+    </div>
+
+    <button class="btn" onclick="goHome()">Back to Store</button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h2>Indias Shopping Store</h2>
+    <p>Your Trusted Online Shopping Destination</p>
+    <p>Premium Products | Best Prices | Easy Shopping</p>
+    <p>Contact: support@mystore.com</p>
+    <p>© 2026 Indias Shopping Store. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+/* PRODUCT DATABASE */
+
+let products = [
+    {
+        id:1,
+        name:"Pro Smart Watch",
+        price:2499,
+        category:"Electronics",
+        image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
+    },
+    {
+        id:2,
+        name:"Noise Cancelling Headphones",
+        price:1999,
+        category:"Electronics",
+        image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"
+    },
+    {
+        id:3,
+        name:"Running Shoes",
+        price:1299,
+        category:"Fashion",
+        image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
+    },
+    {
+        id:4,
+        name:"Travel Laptop Backpack",
+        price:899,
+        category:"Accessories",
+        image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"
+    },
+    {
+        id:5,
+        name:"Makeup Kit",
+        price:5000,
+        category:"Beauty",
+        image:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500"
+    },
+    {
+        id:6,
+        name:"Premium Sunglasses",
+        price:799,
+        category:"Accessories",
+        image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500"
+    }
+];
+
+let cart = [];
+let wishlist = [];
+let orders = [];
+let currentCategory = "All";
+let currentUser = null;
+
+/* NAVIGATION */
+
+const sections = [
+    "home","cartSection","wishlistSection",
+    "loginSection","checkoutSection",
+    "successSection","trackingSection","adminSection"
+];
+
+function showSection(id) {
+    sections.forEach(s =>
+        document.getElementById(s).classList.add("hidden")
+    );
+    document.getElementById(id).classList.remove("hidden");
+    window.scrollTo(0,0);
+}
+
+function goHome() {
+    showSection("home");
+}
+
+/* DISPLAY PRODUCTS */
+
+function renderProducts() {
+
+    const list = document.getElementById("productList");
+    const search = document.getElementById("searchInput").value.toLowerCase();
+
+    list.innerHTML = "";
+
+    let filtered = products.filter(p => {
+        return (currentCategory === "All" ||
+        p.category === currentCategory) &&
+        p.name.toLowerCase().includes(search);
+    });
+
+    if(filtered.length === 0) {
+        list.innerHTML = "<p>No products found.</p>";
+        return;
+    }
+
+    filtered.forEach(p => {
+
+        list.innerHTML += `
+        <div class="card">
+
+            <img src="${p.image}" alt="${p.name}"
+            onerror="this.src='https://placehold.co/400x300?text=Product'">
+
+            <h3>${p.name}</h3>
+
+            <small>${p.category}</small>
+
+            <p class="price">₹${p.price.toLocaleString("en-IN")}</p>
+
+            <button class="wishlist"
+            onclick="addWishlist(${p.id})">❤️ Wishlist</button>
+
+            <button class="btn"
+            onclick="addToCart(${p.id})">Add to Cart</button>
+
+        </div>`;
+    });
+}
+
+function filterCategory(category) {
+    currentCategory = category;
+    goHome();
+    renderProducts();
+}
+
+/* CART */
+
+function addToCart(id) {
+    let product = products.find(p => p.id === id);
+    let existing = cart.find(p => p.id === id);
+
+    if(existing) {
+        existing.qty++;
+    } else {
+        cart.push({...product,qty:1});
+    }
+
+    updateCart();
+    alert("Product added to cart!");
+}
+
+function updateCart() {
+    let count = cart.reduce((sum,p) => sum + p.qty,0);
+    document.getElementById("cartCount").innerText = count;
+}
+
+function showCart() {
+    showSection("cartSection");
+    let box = document.getElementById("cartItems");
+    box.innerHTML = "";
+
+    if(cart.length === 0) {
+        box.innerHTML = "<p>Your cart is empty.</p>";
+    }
+
+    cart.forEach(p => {
+        box.innerHTML += `
+        <div class="cart-item">
+            <span>${p.name}<br>₹${p.price} × ${p.qty}</span>
+            <div>
+                <button onclick="changeQty(${p.id},-1)">−</button>
+                ${p.qty}
+                <button onclick="changeQty(${p.id},1)">+</button>
+                <button onclick="removeCart(${p.id})">🗑</button>
+            </div>
+        </div>`;
+    });
+
+    document.getElementById("cartTotal").innerText =
+    "Total: ₹" + getTotal().toLocaleString("en-IN");
+}
+
+function getTotal() {
+    return cart.reduce((sum,p) => sum + p.price*p.qty,0);
+}
+
+function changeQty(id,value) {
+    let item = cart.find(p => p.id === id);
+    if(!item) return;
+
+    item.qty += value;
+
+    if(item.qty <= 0) {
+        cart = cart.filter(p => p.id !== id);
+    }
+
+    updateCart();
+    showCart();
+}
+
+function removeCart(id) {
+    cart = cart.filter(p => p.id !== id);
+    updateCart();
+    showCart();
+}
+
+/* WISHLIST */
+
+function addWishlist(id) {
+    if(!wishlist.includes(id)) {
+        wishlist.push(id);
+        alert("Added to Wishlist!");
+    } else {
+        alert("Already in Wishlist!");
+    }
+}
+
+function showWishlist() {
+    showSection("wishlistSection");
+
+    let box = document.getElementById("wishlistItems");
+    box.innerHTML = "";
+
+    wishlist.forEach(id => {
+        let p = products.find(x => x.id === id);
+        if(p) {
+            box.innerHTML += `
+            <div class="cart-item">
+                ${p.name} - ₹${p.price}
+                <button onclick="addToCart(${p.id})">Add to Cart</button>
+                <button onclick="removeWishlist(${p.id})">Remove</button>
+            </div>`;
+        }
+    });
+
+    if(wishlist.length === 0) {
+        box.innerHTML = "Your Wishlist is empty.";
+    }
+}
+
+function removeWishlist(id) {
+    wishlist = wishlist.filter(x => x !== id);
+    showWishlist();
+}
+
+/* LOGIN */
+
+function showLogin() {
+    showSection("loginSection");
+}
+
+function loginUser() {
+    let name = document.getElementById("userName").value.trim();
+    let email = document.getElementById("userEmail").value.trim();
+    let password = document.getElementById("userPassword").value;
+
+    if(!name || !email || !password) {
+        alert("Please fill all fields.");
+        return;
+    }
+
+    currentUser = {name,email};
+
+    document.getElementById("loginMessage").innerText =
+    "Welcome " + name + "! Demo login successful.";
+
+    document.getElementById("customerName").value = name;
+}
+
+/* CHECKOUT */
+
+function showCheckout() {
+    if(cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    showSection("checkoutSection");
+
+    document.getElementById("checkoutTotal").innerText =
+    "Total Amount: ₹" + getTotal().toLocaleString("en-IN");
+
+    updateUPILink();
+}
+
+function paymentOptions() {
+    let method = document.getElementById("paymentMethod").value;
+
+    document.getElementById("qrPayment").classList.toggle(
+        "hidden", method !== "QR"
+    );
+}
+
+function updateUPILink() {
+    let amount = getTotal();
+
+    let upi = "upi://pay?pa=7880431249@ptaxis" +
+    "&pn=Azlan%20Khan" +
+    "&am=" + amount +
+    "&cu=INR" +
+    "&tn=Indias%20Shopping%20Store";
+
+    document.getElementById("upiLink").href = upi;
+}
+
+/* UPLOAD PAYTM QR */
+
+function uploadQR(event) {
+
+    let file = event.target.files[0];
+
+    if(!file) return;
+
+    if(!file.type.startsWith("image/")) {
+        alert("Please select an image.");
+        return;
+    }
+
+    let reader = new FileReader();
+
+    reader.onload = function(e) {
+        let image = document.getElementById("qrPreview");
+        image.src = e.target.result;
+        image.classList.remove("hidden");
+    };
+
+    reader.readAsDataURL(file);
+}
+
+/* PLACE ORDER */
+
+function placeOrder() {
+
+    let name = document.getElementById("customerName").value.trim();
+    let phone = document.getElementById("customerPhone").value.trim();
+    let address = document.getElementById("customerAddress").value.trim();
+    let city = document.getElementById("customerCity").value.trim();
+    let pin = document.getElementById("customerPincode").value.trim();
+    let method = document.getElementById("paymentMethod").value;
+
+    if(!name || !phone || !address || !city || !pin) {
+        alert("Please fill all delivery details.");
+        return;
+    }
+
+    if(!/^\d{10}$/.test(phone)) {
+        alert("Enter a valid 10 digit mobile number.");
+        return;
+    }
+
+    if(!/^\d{6}$/.test(pin)) {
+        alert("Enter a valid 6 digit PIN code.");
+        return;
+    }
+
+    if(method === "QR") {
+
+        if(!document.getElementById("paymentDone").checked) {
+            alert("Please complete and verify your payment first.");
+            return;
+        }
+    }
+
+    let orderId = "ISS" + Date.now().toString().slice(-8);
+
+    let order = {
+        id:orderId,
+        name,
+        phone,
+        address:address + ", " + city + " - " + pin,
+        items:cart.map(p => ({...p})),
+        total:getTotal(),
+        method,
+        status:"Order Placed"
+    };
+
+    orders.push(order);
+
+    document.getElementById("orderMessage").innerHTML =
+    "Thank you " + name + "!<br><br>" +
+    "Your Order ID: <b>" + orderId + "</b><br>" +
+    "Total: ₹" + order.total.toLocaleString("en-IN") +
+    "<br>Payment: " + method;
+
+    cart = [];
+    updateCart();
+
+    document.getElementById("paymentDone").checked = false;
+
+    showSection("successSection");
+}
+
+/* ORDER TRACKING */
+
+function showTracking() {
+    showSection("trackingSection");
+}
+
+function trackOrder() {
+
+    let id = document.getElementById("trackingId").value.trim();
+
+    let order = orders.find(o => o.id === id);
+
+    let box = document.getElementById("trackingResult");
+
+    if(!order) {
+        box.innerHTML = "<p>Order not found. Check your Order ID.</p>";
+        return;
+    }
+
+    box.innerHTML = `
+    <div class="paytm-info">
+        <h3>Order Found!</h3>
+        <p>Order ID: ${order.id}</p>
+        <p>Customer: ${order.name}</p>
+        <p>Total: ₹${order.total}</p>
+        <p>Status: <b>${order.status}</b></p>
+    </div>`;
+}
+
+/* ADMIN PANEL */
+
+function showAdmin() {
+    showSection("adminSection");
+}
+
+function adminLogin() {
+
+    let password = document.getElementById("adminPassword").value;
+
+    if(password !== "admin123") {
+        alert("Incorrect admin password!");
+        return;
+    }
+
+    document.getElementById("adminControls").classList.remove("hidden");
+
+    renderAdmin();
+}
+
+function addProduct() {
+
+    let name = document.getElementById("newName").value.trim();
+    let price = Number(document.getElementById("newPrice").value);
+    let category = document.getElementById("newCategory").value;
+    let image = document.getElementById("newImage").value.trim();
+
+    if(!name || !price || price <= 0 || !image) {
+        alert("Please enter valid product details and image URL.");
+        return;
+    }
+
+    products.push({
+        id:Date.now(),
+        name,
+        price,
+        category,
+        image
+    });
+
+    renderProducts();
+    renderAdmin();
+
+    alert("Product added successfully!");
+}
+
+function deleteProduct(id) {
+
+    products = products.filter(p => p.id !== id);
+    cart = cart.filter(p => p.id !== id);
+    wishlist = wishlist.filter(x => x !== id);
+
+    updateCart();
+    renderProducts();
+    renderAdmin();
+}
+
+function renderAdmin() {
+
+    let productBox = document.getElementById("adminProducts");
+    productBox.innerHTML = "";
+
+    products.forEach(p => {
+        productBox.innerHTML += `
+        <div class="cart-item">
+            <span>${p.name} - ₹${p.price}</span>
+            <button onclick="deleteProduct(${p.id})">Delete</button>
+        </div>`;
+    });
+
+    let orderBox = document.getElementById("adminOrders");
+    orderBox.innerHTML = "";
+
+    if(orders.length === 0) {
+        orderBox.innerHTML = "<p>No orders yet.</p>";
+    }
+
+    orders.forEach(o => {
+        orderBox.innerHTML += `
+        <div class="paytm-info">
+            <b>${o.id}</b>
+            <p>${o.name} - ₹${o.total}</p>
+            <p>${o.address}</p>
+            <p>Status: ${o.status}</p>
+
+            <select onchange="updateOrderStatus('${o.id}',this.value)">
+                <option ${o.status==="Order Placed"?"selected":""}>Order Placed</option>
+                <option ${o.status==="Processing"?"selected":""}>Processing</option>
+                <option ${o.status==="Shipped"?"selected":""}>Shipped</option>
+                <option ${o.status==="Out for Delivery"?"selected":""}>Out for Delivery</option>
+                <option ${o.status==="Delivered"?"selected":""}>Delivered</option>
+            </select>
+        </div>`;
+    });
+}
+
+function updateOrderStatus(id,status) {
+
+    let order = orders.find(o => o.id === id);
+
+    if(order) {
+        order.status = status;
+        renderAdmin();
+        alert("Order status updated!");
+    }
+}
+
+/* START WEBSITE */
+
+renderProducts();
+updateCart();
+
+</script>
+
+</body>
+</html>
